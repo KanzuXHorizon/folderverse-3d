@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 47% 4%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 7%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222 47% 7%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 239 84% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 55%;
+  --accent: 239 84% 67%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 239 84% 67%;
+  --radius: 0.5rem;
+
+  /* Layout system */
+  --panel-offset: 360px;   /* Overridden by JS from UnifiedPanel */
+
+  /* Z-index hierarchy */
+  --z-canvas:  0;
+  --z-hud:    35;   /* Search button, Breadcrumb */
+  --z-panel:  40;   /* UnifiedPanel */
+  --z-modal:  50;   /* SourcePanel, Onboarding, LoadingOverlay */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Canvas container */
+canvas {
+  outline: none;
+}
+
+/* Prose styles for markdown */
+.prose {
+  @apply text-slate-300;
+}
+
+/* Force left alignment, no justify */
+.prose p,
+.prose li,
+.prose blockquote {
+  @apply text-left;
+  text-align: left !important;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  @apply text-slate-100 font-semibold mt-6 mb-4;
+}
+
+.prose h1 {
+  @apply text-2xl;
+}
+
+.prose h2 {
+  @apply text-xl;
+}
+
+.prose h3 {
+  @apply text-lg;
+}
+
+.prose p {
+  @apply mb-4 leading-relaxed;
+}
+
+.prose ul, .prose ol {
+  @apply mb-4 pl-6;
+}
+
+.prose ul {
+  @apply list-disc;
+}
+
+.prose ol {
+  @apply list-decimal;
+}
+
+.prose li {
+  @apply mb-1;
+}
+
+.prose code {
+  @apply bg-slate-800 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply bg-slate-800 rounded-lg p-4 overflow-x-auto mb-4;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-slate-700 pl-4 italic text-slate-400;
+}
+
+.prose a {
+  @apply text-indigo-400 hover:text-indigo-300 underline;
+}
+
+.prose hr {
+  @apply border-slate-700 my-6;
+}
+
+.prose table {
+  @apply w-full border-collapse mb-4;
+}
+
+.prose th, .prose td {
+  @apply border border-slate-700 px-3 py-2 text-left;
+}
+
+.prose th {
+  @apply bg-slate-800 font-semibold;
+}
