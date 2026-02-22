@@ -1,3 +1,5 @@
+<img width="1876" height="1013" alt="image" src="https://github.com/user-attachments/assets/97b07b07-c66c-4bc4-872c-e628cc554e88" />
+#idk xd
 # Folderverse 3D Enterprise
 
 An enterprise-grade 3D file system visualization engine built with Next.js, TypeScript, and React Three Fiber.
